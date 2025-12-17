@@ -1,0 +1,201 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #0a0e13;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5vmin;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+.tree {
+  position: relative;
+  height: 65vmin;
+  width: 32vmin;
+  transform-style: preserve-3d;
+  -webkit-animation: spin 2s infinite linear;
+          animation: spin 2s infinite linear;
+}
+
+.tree__light {
+  transform-style: preserve-3d;
+  position: absolute;
+  height: 1vmin;
+  width: 1vmin;
+  border-radius: 50%;
+  -webkit-animation: flash calc(var(--speed) * 1s)
+                     calc(var(--delay) * 1s)
+                     infinite steps(4),
+                     appear 0.5s calc(var(--appear) * 0.05s)
+                     both;
+          animation: flash calc(var(--speed) * 1s) calc(var(--delay) * 1s)
+                     infinite steps(4), appear 0.5s calc(var(--appear) * 0.05s) both;
+  left: 50%;
+  transform: translate(-50%, 50%) rotateY(calc(var(--rotate, 0) * 1deg))
+                     translate3d(0, 0, calc(var(--radius, 0) * 1vmin));
+  bottom: calc(var(--y, 0) * 1%);
+}
+
+.tree__star {
+  stroke-width: 5vmin;
+  stroke: #f5e0a3;
+  filter: drop-shadow(0 0 2vmin #fcf1cf);
+  height: 5vmin;
+  width: 5vmin;
+  overflow: visible !important;
+  bottom: 100%;
+  left: 50%;
+  transform: translate(-50%, 0);
+  position: absolute;
+  stroke-dasharray: 1000 1000;
+  fill: none;
+  -webkit-animation: stroke 1s calc((var(--delay) * 0.95) * 0.05s) both;
+          animation: stroke 1s calc((var(--delay) * 0.95) * 0.05s) both;
+}
+@-webkit-keyframes stroke {
+  from {
+    stroke-dashoffset: -1000;
+  }
+}
+@keyframes stroke {
+  from {
+    stroke-dashoffset: -1000;
+  }
+}
+@-webkit-keyframes spin {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+@-webkit-keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@-webkit-keyframes flash {
+  0%, 100% {
+    background: #f00;
+  }
+  20% {
+    background: #fff;
+  }
+  40% {
+    background: #f00;
+  }
+  60% {
+    background: #fff;
+  }
+  80% {
+    background: #f00;
+  }
+}
+@keyframes flash {
+  0%, 100% {
+    background: #f00;
+  }
+  20% {
+    background: #fff;
+  }
+  40% {
+    background: #f00;
+  }
+  60% {
+    background: #fff;
+  }
+  80% {
+    background: #f00;
+  }
+}
+
+.greeting {
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive, serif;
+  font-size: clamp(1.5rem, 3.5vw, 2.8rem);
+  color: #f5e0a3;
+  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.1em;
+  filter: drop-shadow(0 0 1vmin #fcf1cf);
+  letter-spacing: 0.05em;
+  position: relative;
+}
+
+.greeting__letter,
+.greeting__emoji {
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(calc(var(--direction, 0) * 50px)) translateY(20px) scale(0.8);
+  -webkit-animation: letterAppear 0.6s calc(var(--appear) * 0.08s) both,
+                     letterFloat 3s calc(var(--appear) * 0.08s + 0.6s + var(--appear) * 0.1s) infinite ease-in-out;
+  animation: letterAppear 0.6s calc(var(--appear) * 0.08s) both,
+             letterFloat 3s calc(var(--appear) * 0.08s + 0.6s + var(--appear) * 0.1s) infinite ease-in-out;
+}
+
+.greeting__emoji {
+  font-size: 1.2em;
+  margin-left: 0.2em;
+}
+
+@-webkit-keyframes letterAppear {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--direction, 0) * 50px)) translateY(20px) scale(0.8);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes letterAppear {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--direction, 0) * 50px)) translateY(20px) scale(0.8);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@-webkit-keyframes letterFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0 0.5vmin #fcf1cf);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.05);
+    filter: drop-shadow(0 0 1.5vmin #fcf1cf);
+  }
+}
+
+@keyframes letterFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0 0.5vmin #fcf1cf);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.05);
+    filter: drop-shadow(0 0 1.5vmin #fcf1cf);
+  }
+}
